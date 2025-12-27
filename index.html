@@ -237,7 +237,16 @@ margin: 0rem !important;
               <div data-w-id="cdce5de8-3f8a-6ee6-cd5b-4b7d59c2a4c2" class="hero_video w-embed">
                 <div class="custom-video-wrapper">
                   <img class="custom-video-thumb is-visible" src="images/ChatGPT-Image-Dec-21-2025.webp" alt="" loading="eager" decoding="async">
-                  <video class="custom-video" src="videos/Introdução-1_mp4.mp4" muted="" playsinline="" loop="" preload="metadata"></video>
+                  <div class="custom-video-play-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                      <circle cx="40" cy="40" r="40" fill="rgba(255, 255, 255, 0.9)"/>
+                      <path d="M32 24L32 56L56 40L32 24Z" fill="#4d65ff"/>
+                    </svg>
+                  </div>
+                  <video class="custom-video" muted="" playsinline="" loop="" preload="metadata">
+                    <source src="videos/Introdução-1.webm" type="video/webm">
+                    <source src="videos/Introdução-1_mp4.mp4" type="video/mp4">
+                  </video>
                 </div>
                 <style>
   .custom-video-wrapper {
@@ -248,6 +257,10 @@ margin: 0rem !important;
     border-radius: 8px;
     overflow: hidden;
     background-color: #000;
+    cursor: pointer;
+  }
+  .custom-video-wrapper:hover .custom-video-play-button {
+    transform: scale(1.1);
   }
   .custom-video,
   .custom-video-thumb {
@@ -262,11 +275,25 @@ margin: 0rem !important;
     z-index: 2;
     opacity: 0;
     transition: opacity 250ms ease;
-    pointer-events: none;
+    pointer-events: auto;
     object-fit: cover;
+    cursor: pointer;
   }
   .custom-video-thumb.is-visible {
     opacity: 1;
+  }
+  .custom-video-play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+  }
+  .custom-video-wrapper.playing .custom-video-play-button {
+    opacity: 0;
+    pointer-events: none;
   }
   .custom-video {
     z-index: 1;
@@ -697,7 +724,7 @@ margin: 0rem !important;
                     <div class="faq_divider"></div>
                   </div>
                   <div class="faq-bottom_wrapper">
-                    <p class="text-size-regular text-color-french-blue opacity-85">By automating triage with GP Triage, practices typically save 15-20 hours per week of clinical and administrative time that would otherwise be spent on manual triage tasks. This translates to significant cost savings, with many practices reducing triage-related costs by 60-80% while improving response times and patient satisfaction. The AI-powered system handles routine triage requests instantly, allowing clinical staff to focus on complex cases and direct patient care, ultimately increasing practice capacity and reducing operational overhead.</p>
+                    <p class="text-size-regular text-color-french-blue opacity-85">By automating triage with GP Triage, practices typically save at least 20 hours per week of clinical and administrative time that would otherwise be spent on manual triage tasks. This translates to significant cost savings, with many practices reducing triage-related costs by 60-90% while improving response times and patient satisfaction. The AI-powered system handles routine triage requests instantly, allowing clinical staff to focus on complex cases and direct patient care, ultimately increasing practice capacity and reducing operational overhead.</p>
                   </div>
                 </div>
               </div>
@@ -945,40 +972,61 @@ document.addEventListener("DOMContentLoaded", function () {
   var video = wrapper.querySelector(".custom-video");
   var thumb = wrapper.querySelector(".custom-video-thumb");
   if (!video) return;
+  
   function showThumb() {
     if (thumb) thumb.classList.add("is-visible");
+    wrapper.classList.remove("playing");
   }
+  
   function hideThumb() {
     if (thumb) thumb.classList.remove("is-visible");
+    wrapper.classList.add("playing");
   }
-  // Start with thumbnail visible (prevents black flash)
+  
+  // Start with thumbnail visible
   showThumb();
-  // Hide when the browser has enough to render frames
-  video.addEventListener("loadeddata", hideThumb, { once: true });
-  // If it actually starts playing, hide for sure
-  video.addEventListener("playing", hideThumb, { once: true });
-  // If autoplay is blocked or paused, keep thumb visible
-  video.addEventListener("pause", function () {
-    if (video.currentTime < 0.05) showThumb();
-  });
-  var isSmallScreen = window.matchMedia("(max-width: 991px)").matches;
-  // restart
-  try { video.currentTime = 0; } catch (e) {}
-  function tryPlay() {
-    var p = video.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(function (err) {
-        console.warn("Video play was blocked:", err);
+  
+  // Play video when clicked
+  function playVideo() {
+    var playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.then(function() {
+        // Video started playing
+        hideThumb();
+      }).catch(function(error) {
+        console.warn("Video play was blocked:", error);
         // Keep thumb visible if blocked
         showThumb();
       });
     }
   }
-  if (isSmallScreen) {
-    setTimeout(tryPlay, 1000);
-  } else {
-    tryPlay();
-  }
+  
+  // Click handler on wrapper (thumbnail or play button)
+  wrapper.addEventListener("click", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (video.paused) {
+      playVideo();
+    }
+  });
+  
+  // Hide thumbnail when video starts playing
+  video.addEventListener("playing", function() {
+    hideThumb();
+  });
+  
+  // Show thumbnail when video ends (if looping, this won't fire, but good to have)
+  video.addEventListener("ended", function() {
+    showThumb();
+    video.currentTime = 0;
+  });
+  
+  // If video is paused and at the beginning, show thumb
+  video.addEventListener("pause", function() {
+    if (video.currentTime < 0.1) {
+      showThumb();
+    }
+  });
 });
 </script>
 </body>
