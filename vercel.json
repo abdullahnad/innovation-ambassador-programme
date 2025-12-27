@@ -1,0 +1,52 @@
+{
+  "rewrites": [
+    {
+      "source": "/our-partners",
+      "destination": "/our-partners.html"
+    },
+    {
+      "source": "/security",
+      "destination": "/security.html"
+    },
+    {
+      "source": "/style-guide",
+      "destination": "/style-guide.html"
+    },
+    {
+      "source": "/401",
+      "destination": "/401.html"
+    },
+    {
+      "source": "/404",
+      "destination": "/404.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/our-partners.html",
+      "destination": "/our-partners",
+      "permanent": true
+    },
+    {
+      "source": "/security.html",
+      "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/style-guide.html",
+      "destination": "/style-guide",
+      "permanent": true
+    },
+    {
+      "source": "/401.html",
+      "destination": "/401",
+      "permanent": true
+    },
+    {
+      "source": "/404.html",
+      "destination": "/404",
+      "permanent": true
+    }
+  ]
+}
+
