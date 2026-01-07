@@ -305,4 +305,38 @@
         requestAnimationFrame(update);
     }
 
+    /**
+     * FAQ Custom Interaction
+     * Toggles .faq-open class to handle glassmorphism state perfectly
+     */
+    function initFAQ() {
+        const faqs = document.querySelectorAll('.faq');
+
+        faqs.forEach(faq => {
+            const trigger = faq.querySelector('.faq_top');
+            if (!trigger) return;
+
+            trigger.addEventListener('click', () => {
+                // Toggle open class
+                faq.classList.toggle('faq-open');
+
+                // Close other FAQs (accordion behavior - optional but nice)
+                faqs.forEach(otherFaq => {
+                    if (otherFaq !== faq && otherFaq.classList.contains('faq-open')) {
+                        otherFaq.classList.remove('faq-open');
+                    }
+                });
+            });
+        });
+    }
+
+    // Initialize everything
+    initMouseParallax();
+    injectMorphingBlobs();
+    init3DTilt();
+    initSmoothScroll();
+    initScrollReveal();
+    initCounterAnimation();
+    initFAQ();
+
 })();

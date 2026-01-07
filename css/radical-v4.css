@@ -897,9 +897,27 @@ body {
     color: var(--gp-blue) !important;
 }
 
-/* FAQ expanded content - styling only, let Webflow handle open/close */
+/* FAQ expanded content - Controlled by JS .faq-open class */
 .faq_bottom {
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    /* expo ease */
+
+    /* Default OPEN state styling (when class is added) */
+    max-height: 500px;
+    /* Arbitrary large height */
     padding: 0 32px 28px 32px !important;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Hide FAQ answer text when closed (Default state if JS hasn't run, or class removed) */
+.faq:not(.faq-open) .faq_bottom {
+    max-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    opacity: 0;
+    visibility: hidden;
 }
 
 .faq_bottom p,
