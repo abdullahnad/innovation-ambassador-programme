@@ -52,14 +52,20 @@
         hero.appendChild(blob2);
         hero.appendChild(blob3);
 
-        // Inject VISIBLE floating shapes for WOW factor
+        // Inject VISIBLE floating shapes for WOW factor (12 total)
         const shapes = [
             { className: 'hero-shape hero-shape-circle' },
             { className: 'hero-shape hero-shape-square' },
             { className: 'hero-shape hero-shape-triangle' },
             { className: 'hero-shape hero-shape-ring' },
             { className: 'hero-shape hero-shape-dots' },
-            { className: 'hero-shape hero-shape-cross' }
+            { className: 'hero-shape hero-shape-cross' },
+            { className: 'hero-shape hero-shape-diamond' },
+            { className: 'hero-shape hero-shape-circle-small' },
+            { className: 'hero-shape hero-shape-hex' },
+            { className: 'hero-shape hero-shape-plus' },
+            { className: 'hero-shape hero-shape-arc' },
+            { className: 'hero-shape hero-shape-line' }
         ];
 
         shapes.forEach(shape => {

@@ -431,48 +431,184 @@ body {
 }
 
 /* ============================================
-   BENTO GRID FEATURE CARDS
+   STEPS SECTION - "TRUSTED BY" WITH GLASSMORPHISM
    ============================================ */
-.section_steps,
-.section_services {
+.section_steps {
     position: relative;
-    overflow: visible;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--gp-off-white) 0%, #f0f9ff 50%, var(--gp-white) 100%) !important;
 }
 
-/* Services grid items - TRANSPARENT background, not white cards */
+.section_steps::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -200px;
+    right: -200px;
+    background: radial-gradient(circle, rgba(155, 212, 227, 0.25) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.section_steps::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    bottom: -150px;
+    left: -150px;
+    background: radial-gradient(circle, rgba(14, 114, 183, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Glass Tabs */
+.tab-menu {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 100px !important;
+    padding: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.tab-link {
+    border-radius: 100px !important;
+    padding: 16px 32px !important;
+    transition: all 0.4s var(--ease-out-expo) !important;
+    font-weight: 500 !important;
+    color: var(--gp-gray-500) !important;
+}
+
+.tab-link:hover {
+    color: var(--gp-blue) !important;
+    background: rgba(14, 114, 183, 0.08) !important;
+}
+
+.tab-link.w--current {
+    background: linear-gradient(135deg, var(--gp-blue) 0%, var(--gp-blue-light) 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 20px rgba(14, 114, 183, 0.35) !important;
+}
+
+.tab-link.w--current div {
+    color: white !important;
+}
+
+/* Glass Tab Panel */
+.tabs-panel {
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 32px !important;
+    padding: 48px !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    margin-top: 24px;
+}
+
+.tabs-panel_wrapper img {
+    border-radius: 20px !important;
+    box-shadow: var(--shadow-xl) !important;
+}
+
+/* ============================================
+   SERVICES SECTION - "COMPREHENSIVE FEATURES"
+   WITH GLASSMORPHISM
+   ============================================ */
+.section_services {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--gp-white) 0%, var(--gp-off-white) 50%, #f0f9ff 100%) !important;
+}
+
+.section_services::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: 20%;
+    left: -150px;
+    background: radial-gradient(circle, rgba(155, 212, 227, 0.2) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.section_services::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    bottom: 10%;
+    right: -100px;
+    background: radial-gradient(circle, rgba(252, 141, 113, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Services grid items - GLASS CARDS */
 ._2grid-col {
-    background: transparent !important;
-    border-radius: 0 !important;
-    border: none !important;
-    padding: 32px 0 !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 28px !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    padding: 40px !important;
+    margin-bottom: 24px !important;
     transition: all 0.5s var(--ease-out-expo);
     position: relative;
-    overflow: visible;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 ._2grid-col::before {
-    display: none;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(155, 212, 227, 0.08) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    border-radius: inherit;
 }
 
 ._2grid-col:hover {
-    transform: none;
-    border-color: transparent;
-    box-shadow: none;
+    transform: translateY(-8px);
+    box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(14, 114, 183, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Product Screenshot Images */
+._2grid-col:hover::before {
+    opacity: 1;
+}
+
+/* Product Screenshot Images - Contained within glass card */
 .services_image {
-    border-radius: 20px !important;
-    box-shadow: var(--shadow-lg) !important;
-    transition: all 0.6s var(--ease-out-expo) !important;
-    transform: perspective(1000px) rotateY(0deg);
+    border-radius: 16px !important;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    transition: all 0.5s var(--ease-out-expo) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    position: relative;
+    z-index: 1;
 }
 
 .services_image:hover {
-    transform: perspective(1000px) rotateY(-3deg) translateY(-16px) scale(1.03) !important;
+    transform: translateY(-8px) scale(1.02) !important;
     box-shadow:
-        var(--shadow-2xl),
-        var(--shadow-glow-blue) !important;
+        0 20px 60px rgba(0, 0, 0, 0.12),
+        0 0 40px rgba(14, 114, 183, 0.1) !important;
+}
+
+/* Fix text positioning in services cards */
+._2grid-col .heading-style-h3,
+._2grid-col h3,
+._2grid-col .text-size-regular,
+._2grid-col p {
+    position: relative;
+    z-index: 5;
 }
 
 /* Section Titles */
@@ -1157,6 +1293,183 @@ body {
 
     50% {
         transform: translate(-20px, 20px) rotate(180deg);
+    }
+}
+
+/* ============================================
+   ADDITIONAL FLOATING SHAPES (6 MORE)
+   ============================================ */
+
+/* Diamond Shape */
+.hero-shape-diamond {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--gp-blue);
+    top: 15%;
+    left: 18%;
+    transform: rotate(45deg);
+    animation: floatShape7 11s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+/* Small Circle 2 */
+.hero-shape-circle-small {
+    width: 40px;
+    height: 40px;
+    background: rgba(155, 212, 227, 0.4);
+    border-radius: 50%;
+    top: 55%;
+    left: 5%;
+    animation: floatShape8 7s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+/* Hexagon-ish (polygon) */
+.hero-shape-hex {
+    width: 70px;
+    height: 70px;
+    border: 2px solid var(--gp-coral);
+    border-radius: 20%;
+    bottom: 35%;
+    right: 10%;
+    animation: floatShape9 13s ease-in-out infinite;
+    opacity: 0.4;
+}
+
+/* Plus sign (thicker) */
+.hero-shape-plus {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 80%;
+    left: 25%;
+    animation: floatShape10 8s ease-in-out infinite;
+    opacity: 0.55;
+}
+
+.hero-shape-plus::before,
+.hero-shape-plus::after {
+    content: '';
+    position: absolute;
+    background: var(--gp-blue);
+    border-radius: 3px;
+}
+
+.hero-shape-plus::before {
+    width: 100%;
+    height: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hero-shape-plus::after {
+    width: 6px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Arc/Crescent */
+.hero-shape-arc {
+    width: 100px;
+    height: 100px;
+    border: 4px solid transparent;
+    border-top-color: var(--gp-cyan);
+    border-right-color: var(--gp-cyan);
+    border-radius: 50%;
+    top: 40%;
+    right: 5%;
+    animation: floatShape11 14s ease-in-out infinite;
+    opacity: 0.35;
+}
+
+/* Line/Dash */
+.hero-shape-line {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gp-blue), var(--gp-cyan));
+    border-radius: 2px;
+    bottom: 20%;
+    left: 35%;
+    animation: floatShape12 10s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+@keyframes floatShape7 {
+
+    0%,
+    100% {
+        transform: rotate(45deg) translate(0, 0);
+    }
+
+    50% {
+        transform: rotate(45deg) translate(20px, -15px);
+    }
+}
+
+@keyframes floatShape8 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(15px, -20px) scale(1.2);
+    }
+}
+
+@keyframes floatShape9 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-25px, 20px) rotate(90deg);
+    }
+}
+
+@keyframes floatShape10 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(10px, -10px) rotate(45deg);
+    }
+
+    66% {
+        transform: translate(-10px, 10px) rotate(-45deg);
+    }
+}
+
+@keyframes floatShape11 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-15px, 25px) rotate(180deg);
+    }
+}
+
+@keyframes floatShape12 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(20px, -10px) rotate(15deg);
+        opacity: 0.7;
     }
 }
 
