@@ -1702,4 +1702,143 @@ body {
 .services-security_item p,
 .services-item_wrapper p {
     color: var(--gp-gray-700) !important;
+}/* ============================================
+   SECURITY PAGE REDESIGN V2 - SPOTLIGHT & ICONS
+   ============================================ */
+
+/* Main Grid Container override */
+.section_security ._2grid-col {
+    display: grid !important;
+    grid-template-columns: 1fr 2fr !important;
+    /* Sidebar vs Content ratio 1:2 for more space */
+    gap: 48px !important;
+    align-items: start !important;
+    position: relative !important;
+}
+
+@media (max-width: 991px) {
+    .section_security ._2grid-col {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+}
+
+/* Feature Grid (Right Side) */
+.security_wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+    /* Increased gap */
+    width: 100% !important;
+    perspective: 1000px;
+}
+
+@media (max-width: 479px) {
+    .security_wrapper {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* SPOTLIGHT CARD DESIGN */
+.section_security .services-security_item {
+    background: rgba(255, 255, 255, 0.6) !important;
+    /* Higher translucency */
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 20px !important;
+    padding: 32px !important;
+    margin: 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+
+    /* Flex for Icon */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+
+    transform: translateZ(0) !important;
+}
+
+/* Simplified Spotlight: Just a background gradient that moves */
+.section_security .services-security_item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at var(--mouse-x, 100px) var(--mouse-y, 100px),
+            rgba(59, 130, 246, 0.08),
+            transparent 40%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.section_security .services-security_item:hover::after {
+    opacity: 1 !important;
+}
+
+.section_security .services-security_item:hover {
+    transform: translateY(-4px) scale(1.01) !important;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ASYMMETRIC GRID RHYTHM (Bento) */
+/* 1st item big */
+.section_security .services-security_item:nth-child(1) {
+    grid-column: span 2;
+}
+
+/* 6th item big */
+.section_security .services-security_item:nth-child(6) {
+    grid-column: span 2;
+}
+
+/* 11th item big */
+.section_security .services-security_item:nth-child(11) {
+    grid-column: span 2;
+}
+
+/* Mobile reset */
+@media (max-width: 479px) {
+    .section_security .services-security_item:nth-child(n) {
+        grid-column: span 1 !important;
+    }
+}
+
+/* ICON STYLING */
+.security-icon {
+    display: block !important;
+    margin-bottom: 8px !important;
+    filter: drop-shadow(0 4px 6px rgba(59, 130, 246, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.services-security_item:hover .security-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Typography Overrides */
+.services-security_item .heading-style-h4 {
+    color: #1a1a1a !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 !important;
+}
+
+.services-security_item p {
+    color: #4a5568 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+/* Hide line */
+.services-security_line {
+    display: none !important;
 }

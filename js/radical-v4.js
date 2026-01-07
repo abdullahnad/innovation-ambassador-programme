@@ -24,6 +24,11 @@
         initSmoothScroll();
         initNavbarEffect();
         initCounterAnimation();
+        initFAQ();
+
+        // NEW: Security Page Wow Factor
+        injectSecurityIcons();
+        initSpotlightEffect();
 
         console.log('✨ GP Triage V4 Ready!');
     }
@@ -82,7 +87,7 @@
         const elements = document.querySelectorAll(
             '.section_services, .section_stats, .section_testimonials, ' +
             '.section_cta, .section_faq, .testimonials_card, .services_image, ' +
-            '._2grid-col, .faq, .numbers_item, .cta_wrapper'
+            '._2grid-col, .faq, .numbers_item, .cta_wrapper, .services-security_item'
         );
 
         const observer = new IntersectionObserver((entries) => {
@@ -95,7 +100,7 @@
             });
         }, {
             threshold: 0.1,
-            rootMargin: '0px 0px -80px 0px'
+            rootMargin: '0px 0px -50px 0px'
         });
 
         elements.forEach(el => {
@@ -117,7 +122,6 @@
 
         const blobs = hero.querySelectorAll('.hero-blob-1, .hero-blob-2, .hero-blob-3');
         const video = hero.querySelector('.hero_video');
-        const heroContent = hero.querySelector('.hero_grid');
 
         let mouseX = 0;
         let mouseY = 0;
@@ -163,7 +167,7 @@
      * 3D Tilt Effect on Cards - SKIP on security page
      */
     function init3DTilt() {
-        // Skip on security page - it breaks the layout
+        // Skip on security page - using Spotlight instead
         if (document.querySelector('.section_security')) return;
 
         const cards = document.querySelectorAll('.testimonials_card');
@@ -261,7 +265,6 @@
 
     /**
      * Animated number counters in stats section
-     * Uses data-target attribute for target value
      */
     function initCounterAnimation() {
         const stats = document.querySelectorAll('.numbers_number-target');
@@ -307,7 +310,6 @@
 
     /**
      * FAQ Custom Interaction
-     * Toggles .faq-open class to handle glassmorphism state perfectly
      */
     function initFAQ() {
         const faqs = document.querySelectorAll('.faq');
@@ -317,10 +319,7 @@
             if (!trigger) return;
 
             trigger.addEventListener('click', () => {
-                // Toggle open class
                 faq.classList.toggle('faq-open');
-
-                // Close other FAQs (accordion behavior - optional but nice)
                 faqs.forEach(otherFaq => {
                     if (otherFaq !== faq && otherFaq.classList.contains('faq-open')) {
                         otherFaq.classList.remove('faq-open');
@@ -330,13 +329,116 @@
         });
     }
 
-    // Initialize everything
-    initMouseParallax();
-    injectMorphingBlobs();
-    init3DTilt();
-    initSmoothScroll();
-    initScrollReveal();
-    initCounterAnimation();
-    initFAQ();
+    /**
+     * AUTO-INJECT ICONS for Security Page
+     * Reads the title and adds a relevant beautiful SVG icon
+     */
+    function injectSecurityIcons() {
+        const items = document.querySelectorAll('.services-security_item');
+        if (items.length === 0) return;
+
+        // Helper: Icons (Feather/Bootstrap style paths)
+        const iconMap = {
+            'Medical Device': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>', // Activity
+            'DTAC': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>', // Shield Check
+            'DSPT': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>', // Database
+            'Cyber Essentials': '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', // Lock
+            'GDPR': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>', // File Text
+            'Interoperability': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>', // Nodes
+            'DCB0129': '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>', // Clipboard
+            'Governance': '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>', // Eye
+            'Safety': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>', // Plus
+            'ISO': '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>', // Award
+            'Azure': '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>', // Cloud
+            'Data Sovereignty': '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', // Map Pin
+            'Zero-Trust': '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>', // Key
+            'Visibility': '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', // Search
+            'AI Governance': '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>', // CPU
+            'Policy': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' // Book
+        };
+
+        // Inject shared gradient defs
+        if (!document.getElementById('security-gradients')) {
+            const defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            defs.id = 'security-gradients';
+            defs.style.display = 'none';
+            defs.innerHTML = `
+                <defs>
+                  <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+             `;
+            document.body.appendChild(defs);
+        }
+
+        items.forEach((item, index) => {
+            const titleEl = item.querySelector('h4, .heading-style-h4');
+            if (!titleEl) return;
+            const title = titleEl.textContent;
+
+            let path = iconMap['Medical Device']; // Default
+
+            // Match title to icon
+            if (title.includes('MHRA') || title.includes('Medical Device')) path = iconMap['Medical Device'];
+            else if (title.includes('DTAC')) path = iconMap['DTAC'];
+            else if (title.includes('DSPT') || title.includes('Toolkit')) path = iconMap['DSPT'];
+            else if (title.includes('Cyber') || title.includes('Secure')) path = iconMap['Cyber Essentials'];
+            else if (title.includes('GDPR') || title.includes('DPIA')) path = iconMap['GDPR'];
+            else if (title.includes('Interoperability') || title.includes('Connect')) path = iconMap['Interoperability'];
+            else if (title.includes('DCB0129') || title.includes('Clinical')) path = iconMap['DCB0129'];
+            else if (title.includes('Governance') || title.includes('Oversight')) path = iconMap['Governance'];
+            else if (title.includes('Safety') || title.includes('Risk')) path = iconMap['Safety'];
+            else if (title.includes('ISO') || title.includes('Quality')) path = iconMap['ISO'];
+            else if (title.includes('Azure')) path = iconMap['Azure'];
+            else if (title.includes('Sovereignty') || title.includes('Hosting')) path = iconMap['Data Sovereignty'];
+            else if (title.includes('Zero-Trust') || title.includes('Auth')) path = iconMap['Zero-Trust'];
+            else if (title.includes('Visibility') || title.includes('Audit')) path = iconMap['Visibility'];
+            else if (title.includes('AI') || title.includes('Machine Learning')) path = iconMap['AI Governance'];
+            else if (title.includes('Policy') || title.includes('Regulatory')) path = iconMap['Policy'];
+
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('width', '40');
+            svg.setAttribute('height', '40');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'url(#icon-gradient)');
+            svg.setAttribute('stroke-width', '1.5');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.classList.add('security-icon');
+            svg.innerHTML = path;
+
+            item.insertBefore(svg, item.firstChild);
+        });
+    }
+
+    /**
+     * VERCEL-STYLE SPOTLIGHT EFFECT
+     * Tracks mouse over the container and updates CSS variables on cards
+     */
+    function initSpotlightEffect() {
+        const container = document.querySelector('.security_wrapper');
+        if (!container) return;
+
+        const cards = Array.from(document.querySelectorAll('.services-security_item'));
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            // Optional: Track container mouse coords
+            // container.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            // container.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+
+            cards.forEach(card => {
+                const cardRect = card.getBoundingClientRect();
+                const x = e.clientX - cardRect.left;
+                const y = e.clientY - cardRect.top;
+
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    }
 
 })();
