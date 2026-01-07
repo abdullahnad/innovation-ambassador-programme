@@ -497,8 +497,22 @@ body {
 }
 
 /* Glass Tab Panel */
+/* Fix for Tab Corners */
+.section_tabs,
+.tabs,
+.w-tabs,
+.w-tab-content,
+.w-tab-pane {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 32px !important;
+    /* Force rounding on parents */
+}
+
+/* Glass Tab Panel */
 .tabs-panel {
-    background: rgba(255, 255, 255, 0.6) !important;
+    background: rgba(255, 255, 255, 0.7) !important;
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border-radius: 32px !important;
@@ -506,11 +520,17 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.8) !important;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
     margin-top: 24px;
+    overflow: hidden !important;
+    transform: translateZ(0);
 }
 
-.tabs-panel_wrapper img {
+/* Fix image inside */
+.tabs-panel_wrapper img,
+.tabs-panel_image {
     border-radius: 20px !important;
     box-shadow: var(--shadow-xl) !important;
+    border: none !important;
+    background: transparent !important;
 }
 
 /* ============================================
@@ -749,6 +769,7 @@ body {
     padding: 40px !important;
     transition: all 0.5s var(--ease-out-expo) !important;
     box-shadow: var(--shadow-sm);
+    overflow: hidden !important;
 }
 
 .testimonials_card:hover {
