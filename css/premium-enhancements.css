@@ -1,39 +1,52 @@
 /* ============================================
-   GP TRIAGE - PREMIUM ENHANCEMENT LAYER
+   GP TRIAGE - PREMIUM ENHANCEMENT LAYER V3
    Award-Winning Visual Upgrade
-   
-   This CSS enhances the existing Webflow site
-   without replacing any structure.
+   Inspired by Stripe, Linear, Vercel
    ============================================ */
 
 /* ============================================
    DESIGN SYSTEM TOKENS
    ============================================ */
 :root {
-    /* Premium Easing Curves */
+    /* Premium Easing Curves - from linear.app */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     /* Timing */
     --duration-fast: 150ms;
     --duration-normal: 300ms;
     --duration-slow: 500ms;
     --duration-slower: 800ms;
+    --duration-slowest: 1200ms;
 
-    /* Premium Shadows */
-    --shadow-glow: 0 0 60px rgba(14, 114, 183, 0.15);
-    --shadow-glow-lg: 0 0 80px rgba(14, 114, 183, 0.2);
-    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-    --shadow-card-hover: 0 20px 60px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.08);
-    --shadow-elevated: 0 32px 64px -12px rgba(0, 0, 0, 0.14);
+    /* Premium Shadows - layered like Linear */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.04);
+    --shadow-2xl: 0 24px 48px rgba(0, 0, 0, 0.1), 0 12px 24px rgba(0, 0, 0, 0.06);
+    --shadow-glow: 0 0 60px rgba(14, 114, 183, 0.2), 0 0 100px rgba(14, 114, 183, 0.1);
+    --shadow-glow-lg: 0 0 80px rgba(14, 114, 183, 0.25), 0 0 140px rgba(14, 114, 183, 0.15);
+    --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px rgba(0, 0, 0, 0.04);
+    --shadow-card-hover: 0 0 0 1px rgba(14, 114, 183, 0.1), 0 8px 24px rgba(14, 114, 183, 0.12), 0 16px 48px rgba(0, 0, 0, 0.08);
+    --shadow-elevated: 0 32px 64px -12px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.02);
 
-    /* Colors - matching brand */
+    /* Colors */
     --color-french-blue: #0e72b7;
+    --color-french-blue-light: #1a8fd4;
+    --color-french-blue-dark: #0a5a91;
     --color-oxford-blue: #0b132b;
     --color-light-blue: #9bd4e3;
     --color-salmon: #fc8d71;
+    --color-white: #ffffff;
+    --color-off-white: #fafbfc;
+
+    /* Noise texture - for premium feel */
+    --noise-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
 /* ============================================
@@ -200,24 +213,47 @@ body {
     z-index: 1;
 }
 
-/* Hero Title Enhancement */
+/* Hero Title Enhancement - MASSIVE like Linear/Stripe */
 .heading-style-h1 {
-    font-size: clamp(3rem, 6vw, 5rem) !important;
+    font-size: clamp(3.5rem, 8vw, 6.5rem) !important;
     font-weight: 800 !important;
-    line-height: 1.05 !important;
-    letter-spacing: -0.03em !important;
-    background: linear-gradient(135deg, var(--color-oxford-blue) 0%, var(--color-french-blue) 100%);
+    line-height: 1 !important;
+    letter-spacing: -0.04em !important;
+    background: linear-gradient(145deg, var(--color-oxford-blue) 0%, #1a3a5c 50%, var(--color-french-blue) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    text-shadow: 0 0 80px rgba(14, 114, 183, 0.15);
 }
 
-/* Make "Forever" stand out */
+/* Hero word spans - individual styling */
+.hero-text1,
+.hero-text2,
+.hero-text3,
+.hero-text4 {
+    display: inline-block;
+    position: relative;
+}
+
+/* Make "Forever" stand out dramatically */
 .typed-words {
-    background: linear-gradient(135deg, var(--color-french-blue) 0%, var(--color-light-blue) 100%);
+    background: linear-gradient(135deg, var(--color-french-blue) 0%, #3d9be0 50%, var(--color-light-blue) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    position: relative;
+}
+
+.typed-words::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-french-blue), var(--color-light-blue));
+    border-radius: 2px;
+    opacity: 0.6;
 }
 
 /* Hero Video Card - Glassmorphism */
