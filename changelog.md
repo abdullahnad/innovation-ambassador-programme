@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-01-07] V4 - Radical Award-Winning Redesign
+### Added
+- **NEW** `css/radical-v4.css` (750+ lines) - Complete radical redesign:
+  - Morphing blob animations (3 blobs with CSS animations)
+  - Animated gradient mesh background
+  - 8rem massive hero typography
+  - 3D perspective transforms on video card
+  - Shimmer animation on headline text
+  - Premium button glow effects
+  - Bento-style feature cards with 3D tilt on hover
+  - Enhanced stats section with glowing numbers
+  - Testimonial cards with quote styling
+  - FAQ cards with hover lift
+  - Premium footer with gradient border
+
+- **NEW** `js/radical-v4.js` (260+ lines) - Interactive effects:
+  - Dynamic blob injection for hero
+  - Mouse parallax on hero elements
+  - 3D tilt effect on cards
+  - Magnetic button effect
+  - Scroll reveal animations (Intersection Observer)
+  - Animated number counters
+  - Smooth scroll for anchor links
+  - Navbar shadow on scroll
+
+### Changed
+- Updated `index.html` with radical-v4 CSS/JS
+- Updated `our-partners.html` with radical-v4 CSS/JS
+- Updated `security.html` with radical-v4 CSS/JS
+
+---
+
 ## [2026-01-07] V2 - Premium Enhancement Layer
 ### Added
 - **NEW** `css/premium-enhancements.css` - Premium visual layer on top of Webflow:

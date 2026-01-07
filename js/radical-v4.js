@@ -29,7 +29,7 @@
     }
 
     /**
-     * Inject morphing blob elements into hero
+     * Inject morphing blob elements AND visible floating shapes into hero
      */
     function injectMorphingBlobs() {
         const hero = document.querySelector('.section_hero');
@@ -38,6 +38,7 @@
         // Check if blobs already exist
         if (hero.querySelector('.hero-blob-1')) return;
 
+        // Inject blurred background blobs
         const blob1 = document.createElement('div');
         blob1.className = 'hero-blob-1';
 
@@ -50,6 +51,22 @@
         hero.appendChild(blob1);
         hero.appendChild(blob2);
         hero.appendChild(blob3);
+
+        // Inject VISIBLE floating shapes for WOW factor
+        const shapes = [
+            { className: 'hero-shape hero-shape-circle' },
+            { className: 'hero-shape hero-shape-square' },
+            { className: 'hero-shape hero-shape-triangle' },
+            { className: 'hero-shape hero-shape-ring' },
+            { className: 'hero-shape hero-shape-dots' },
+            { className: 'hero-shape hero-shape-cross' }
+        ];
+
+        shapes.forEach(shape => {
+            const el = document.createElement('div');
+            el.className = shape.className;
+            hero.appendChild(el);
+        });
     }
 
     /**
@@ -137,10 +154,13 @@
     }
 
     /**
-     * 3D Tilt Effect on Cards
+     * 3D Tilt Effect on Cards - SKIP on security page
      */
     function init3DTilt() {
-        const cards = document.querySelectorAll('._2grid-col, .testimonials_card');
+        // Skip on security page - it breaks the layout
+        if (document.querySelector('.section_security')) return;
+
+        const cards = document.querySelectorAll('.testimonials_card');
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (window.innerWidth < 992) return;

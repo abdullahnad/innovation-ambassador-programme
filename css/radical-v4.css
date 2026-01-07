@@ -439,36 +439,25 @@ body {
     overflow: visible;
 }
 
-/* Services grid items - make them bento-like */
+/* Services grid items - TRANSPARENT background, not white cards */
 ._2grid-col {
-    background: var(--gp-white);
-    border-radius: 32px !important;
-    border: 1px solid var(--gp-gray-100);
-    padding: 48px !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 32px 0 !important;
     transition: all 0.5s var(--ease-out-expo);
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 ._2grid-col::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(155, 212, 227, 0.05) 0%, transparent 50%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
+    display: none;
 }
 
 ._2grid-col:hover {
-    transform: translateY(-12px) scale(1.01);
+    transform: none;
     border-color: transparent;
-    box-shadow:
-        var(--shadow-2xl),
-        0 0 0 1px rgba(14, 114, 183, 0.1);
-}
-
-._2grid-col:hover::before {
-    opacity: 1;
+    box-shadow: none;
 }
 
 /* Product Screenshot Images */
@@ -710,6 +699,13 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+/* CTA paragraph text - DARK for readability */
+.cta_content p,
+.cta_wrapper p {
+    color: var(--gp-gray-700) !important;
+    font-size: 1.1rem;
 }
 
 /* ============================================
@@ -955,7 +951,249 @@ body {
 
     .hero-blob-1,
     .hero-blob-2,
-    .hero-blob-3 {
+    .hero-blob-3,
+    .hero-shape {
         animation: none !important;
     }
+}
+
+/* ============================================
+   VISIBLE FLOATING SHAPES - WOW FACTOR HERO
+   ============================================ */
+.hero-shape {
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Floating Circle - Cyan */
+.hero-shape-circle {
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--gp-cyan);
+    border-radius: 50%;
+    top: 20%;
+    right: 15%;
+    animation: floatShape1 8s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+/* Floating Square - Blue */
+.hero-shape-square {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--gp-blue);
+    border-radius: 8px;
+    top: 60%;
+    right: 25%;
+    animation: floatShape2 10s ease-in-out infinite;
+    opacity: 0.5;
+    transform-origin: center;
+}
+
+/* Floating Triangle - Coral */
+.hero-shape-triangle {
+    width: 0;
+    height: 0;
+    border-left: 35px solid transparent;
+    border-right: 35px solid transparent;
+    border-bottom: 60px solid var(--gp-coral);
+    top: 35%;
+    left: 8%;
+    animation: floatShape3 12s ease-in-out infinite;
+    opacity: 0.4;
+}
+
+/* Floating Ring - Light Blue */
+.hero-shape-ring {
+    width: 120px;
+    height: 120px;
+    border: 4px solid rgba(155, 212, 227, 0.5);
+    border-radius: 50%;
+    bottom: 25%;
+    left: 12%;
+    animation: floatShape4 15s ease-in-out infinite;
+    opacity: 0.4;
+}
+
+/* Floating Dot Cluster */
+.hero-shape-dots {
+    width: 8px;
+    height: 8px;
+    background: var(--gp-blue);
+    border-radius: 50%;
+    top: 45%;
+    right: 8%;
+    animation: floatShape5 6s ease-in-out infinite;
+    opacity: 0.7;
+    box-shadow:
+        20px 15px 0 var(--gp-cyan),
+        40px 5px 0 var(--gp-coral),
+        15px 35px 0 var(--gp-blue);
+}
+
+/* Small floating cross */
+.hero-shape-cross {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 75%;
+    right: 35%;
+    animation: floatShape6 9s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+.hero-shape-cross::before,
+.hero-shape-cross::after {
+    content: '';
+    position: absolute;
+    background: var(--gp-cyan);
+    border-radius: 2px;
+}
+
+.hero-shape-cross::before {
+    width: 100%;
+    height: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hero-shape-cross::after {
+    width: 4px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Shape animations */
+@keyframes floatShape1 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(-20px, 15px) rotate(90deg);
+    }
+
+    50% {
+        transform: translate(10px, -10px) rotate(180deg);
+    }
+
+    75% {
+        transform: translate(-10px, -20px) rotate(270deg);
+    }
+}
+
+@keyframes floatShape2 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    33% {
+        transform: translate(25px, -20px) rotate(45deg) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-15px, 15px) rotate(-45deg) scale(0.9);
+    }
+}
+
+@keyframes floatShape3 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translate(30px, -25px) rotate(30deg);
+        opacity: 0.6;
+    }
+}
+
+@keyframes floatShape4 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px, -30px) scale(1.1);
+    }
+}
+
+@keyframes floatShape5 {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-10px, 15px);
+    }
+
+    50% {
+        transform: translate(15px, 5px);
+    }
+
+    75% {
+        transform: translate(5px, -10px);
+    }
+}
+
+@keyframes floatShape6 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-20px, 20px) rotate(180deg);
+    }
+}
+
+/* ============================================
+   SECURITY PAGE - FIX BROKEN ANIMATIONS
+   ============================================ */
+/* Disable the 3D tilt that breaks on security page cards */
+.section_security ._2grid-col,
+.section_security .services-security_item,
+.security_sticky,
+.security_image {
+    transform: none !important;
+    perspective: none !important;
+}
+
+/* Reset any problematic transforms on security page */
+.section_security * {
+    transform-style: flat !important;
+}
+
+/* Style security cards properly */
+.services-security_item {
+    background: var(--gp-white) !important;
+    border-radius: 16px !important;
+    padding: 24px 28px !important;
+    margin-bottom: 16px !important;
+    border: 1px solid var(--gp-gray-100) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: all 0.3s var(--ease-out-expo) !important;
+}
+
+.services-security_item:hover {
+    box-shadow: var(--shadow-lg) !important;
+    transform: translateX(8px) !important;
+    background: linear-gradient(135deg, #fff 0%, #f8fafc 100%) !important;
+}
+
+.services-security_line {
+    display: none !important;
 }
