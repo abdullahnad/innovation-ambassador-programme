@@ -900,12 +900,14 @@ body {
 /* FAQ expanded content - Controlled by JS .faq-open class */
 .faq_bottom {
     overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-    /* expo ease */
+    /* Use standard easing to avoid "stuck" feeling */
+    transition: all 0.4s ease-in-out;
 
     /* Default OPEN state styling (when class is added) */
-    max-height: 500px;
-    /* Arbitrary large height */
+    max-height: 1000px;
+    /* Increased to be safe */
+    height: auto !important;
+    /* CRITICAL: Override Webflow's inline JS height animation */
     padding: 0 32px 28px 32px !important;
     opacity: 1;
     visibility: visible;
