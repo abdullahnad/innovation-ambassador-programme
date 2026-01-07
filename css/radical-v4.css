@@ -1565,6 +1565,130 @@ body {
     display: none !important;
 }
 
+/* ============================================
+   SECURITY PAGE REDESIGN - BENTO / APPLE STYLE
+   ============================================ */
+
+/* Main Grid Container override */
+.section_security ._2grid-col {
+    display: grid !important;
+    grid-template-columns: 1fr 1.5fr !important;
+    /* Sidebar vs Content ratio */
+    gap: 64px !important;
+    align-items: start !important;
+    position: relative !important;
+}
+
+@media (max-width: 991px) {
+    .section_security ._2grid-col {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+
+    .security_sticky {
+        position: relative !important;
+        top: 0 !important;
+        margin-bottom: 32px !important;
+    }
+}
+
+/* Sidebar Sticky Image */
+.security_sticky {
+    position: sticky !important;
+    top: 120px !important;
+    height: auto !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1) !important;
+    transform: none !important;
+}
+
+.security_image {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+}
+
+/* Feature Grid (Right Side) */
+.security_wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+    width: 100% !important;
+}
+
+@media (max-width: 479px) {
+    .security_wrapper {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Premium Card Design (Apple/Vercel style) */
+/* Targeted selector to override previous rules */
+.section_security .services-security_item {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    border-radius: 24px !important;
+    padding: 32px !important;
+    margin: 0 !important;
+    /* Reset margins for grid */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    opacity: 1 !important;
+    transform: translateZ(0) !important;
+}
+
+/* Hover Effect - Subtle Lift & Glow */
+.section_security .services-security_item:hover {
+    transform: translateY(-5px) scale(1.02) !important;
+    background: #fff !important;
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.05),
+        0 10px 10px -5px rgba(0, 0, 0, 0.02) !important;
+    border-color: rgba(59, 130, 246, 0.2) !important;
+    z-index: 2;
+}
+
+/* Feature the first item significantly */
+.section_security .services-security_item:first-child {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%) !important;
+    border: 1px solid rgba(59, 130, 246, 0.1) !important;
+}
+
+@media (max-width: 479px) {
+    .section_security .services-security_item:first-child {
+        grid-column: span 1;
+    }
+}
+
+/* Clean up internal elements */
+.services-security_line {
+    display: none !important;
+}
+
+/* Typography Enhancements */
+.services-security_item .heading-style-h4 {
+    color: var(--gp-oxford) !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 12px !important;
+    letter-spacing: -0.02em !important;
+}
+
+.services-security_item p,
+.services-security_item .text-size-regular {
+    color: var(--gp-gray-700) !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
 /* Security page text - ensure dark text is visible */
 .section_security .heading-style-h4,
 .section_security h4,
