@@ -261,9 +261,10 @@
 
     /**
      * Animated number counters in stats section
+     * Uses data-target attribute for target value
      */
     function initCounterAnimation() {
-        const stats = document.querySelectorAll('.numbers_number');
+        const stats = document.querySelectorAll('.numbers_number-target');
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -278,12 +279,9 @@
     }
 
     function animateCounter(element) {
-        const text = element.textContent;
-        const match = text.match(/(\d+)/);
-        if (!match) return;
+        const target = parseInt(element.getAttribute('data-target'), 10);
+        if (!target || isNaN(target)) return;
 
-        const target = parseInt(match[1], 10);
-        const suffix = text.replace(/[\d,]/g, '');
         const duration = 2000;
         const startTime = performance.now();
 
@@ -295,12 +293,12 @@
             const easeOutQuart = 1 - Math.pow(1 - progress, 4);
             const current = Math.floor(easeOutQuart * target);
 
-            element.textContent = current.toLocaleString() + suffix;
+            element.textContent = current.toLocaleString();
 
             if (progress < 1) {
                 requestAnimationFrame(update);
             } else {
-                element.textContent = target.toLocaleString() + suffix;
+                element.textContent = target.toLocaleString();
             }
         }
 

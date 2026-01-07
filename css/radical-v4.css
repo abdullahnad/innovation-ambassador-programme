@@ -881,6 +881,17 @@ body {
 /* FAQ expanded content */
 .faq_bottom {
     padding: 0 32px 28px 32px !important;
+    /* Hidden by default when FAQ is closed */
+    overflow: hidden;
+}
+
+/* Hide FAQ answer text when closed */
+.faq:not(.faq-open) .faq_bottom {
+    max-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    opacity: 0;
+    visibility: hidden;
 }
 
 .faq_bottom p,
@@ -890,12 +901,19 @@ body {
 }
 
 /* ============================================
-   NAVIGATION
+   NAVIGATION - HIGH Z-INDEX TO STAY ON TOP
    ============================================ */
-.nav_component {
+.nav_component,
+.nav_fixed,
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999 !important;
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    background: rgba(255, 255, 255, 0.9) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
     border-bottom: 1px solid rgba(0, 0, 0, 0.04);
     transition: all 0.4s var(--ease-out-expo);
 }
