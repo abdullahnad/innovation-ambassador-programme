@@ -842,6 +842,25 @@ body {
 }
 
 /* ============================================
+   STATS SECTION
+   ============================================ */
+.numbers_number {
+    font-size: clamp(2.5rem, 4vw, 3.5rem) !important;
+    line-height: 1.1 !important;
+    margin-bottom: 8px !important;
+    display: block;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.numbers_wrap {
+    margin-top: 10px;
+}
+
+/* ============================================
    FAQ SECTION
    ============================================ */
 .section_faq {
@@ -878,20 +897,9 @@ body {
     color: var(--gp-blue) !important;
 }
 
-/* FAQ expanded content */
+/* FAQ expanded content - styling only, let Webflow handle open/close */
 .faq_bottom {
     padding: 0 32px 28px 32px !important;
-    /* Hidden by default when FAQ is closed */
-    overflow: hidden;
-}
-
-/* Hide FAQ answer text when closed */
-.faq:not(.faq-open) .faq_bottom {
-    max-height: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    opacity: 0;
-    visibility: hidden;
 }
 
 .faq_bottom p,
