@@ -51,7 +51,8 @@
 }
 
 html {
-    scroll-behavior: smooth;
+    /* Removed scroll-behavior: smooth - causes slow navigation */
+    scroll-behavior: auto;
 }
 
 body {
@@ -581,25 +582,22 @@ body {
     opacity: 1;
 }
 
-/* Product Screenshot Images - Contained within glass card */
+/* Product Screenshot Images - NO background changes, keep transparent */
 .services_image {
     border-radius: 16px !important;
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
     transition: all 0.5s var(--ease-out-expo) !important;
     max-width: 100% !important;
     height: auto !important;
     display: block;
     position: relative;
     z-index: 1;
+    /* DO NOT add background - images may have transparent bg */
 }
 
 .services_image:hover {
     transform: translateY(-8px) scale(1.02) !important;
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.12),
-        0 0 40px rgba(14, 114, 183, 0.1) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12) !important;
 }
 
 /* Fix text positioning in services cards */
@@ -879,6 +877,17 @@ body {
 
 .faq:hover .faq_top .heading-style-h4 {
     color: var(--gp-blue) !important;
+}
+
+/* FAQ expanded content */
+.faq_bottom {
+    padding: 0 32px 28px 32px !important;
+}
+
+.faq_bottom p,
+.faq_bottom .text-size-regular {
+    color: var(--gp-gray-700) !important;
+    line-height: 1.7 !important;
 }
 
 /* ============================================
@@ -1509,4 +1518,19 @@ body {
 
 .services-security_line {
     display: none !important;
+}
+
+/* Security page text - ensure dark text is visible */
+.section_security .heading-style-h4,
+.section_security h4,
+.services-security_item .heading-style-h4 {
+    color: var(--gp-oxford) !important;
+    font-weight: 600 !important;
+}
+
+.section_security p,
+.section_security .text-size-regular,
+.services-security_item p,
+.services-item_wrapper p {
+    color: var(--gp-gray-700) !important;
 }
