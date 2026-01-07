@@ -357,22 +357,6 @@
             'Policy': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' // Book
         };
 
-        // Inject shared gradient defs
-        if (!document.getElementById('security-gradients')) {
-            const defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-            defs.id = 'security-gradients';
-            defs.style.display = 'none';
-            defs.innerHTML = `
-                <defs>
-                  <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
-                    <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
-                  </linearGradient>
-                </defs>
-             `;
-            document.body.appendChild(defs);
-        }
-
         items.forEach((item, index) => {
             const titleEl = item.querySelector('h4, .heading-style-h4');
             if (!titleEl) return;
@@ -403,7 +387,7 @@
             svg.setAttribute('width', '40');
             svg.setAttribute('height', '40');
             svg.setAttribute('fill', 'none');
-            svg.setAttribute('stroke', 'url(#icon-gradient)');
+            svg.setAttribute('stroke', '#3B82F6'); // Solid Blue-500
             svg.setAttribute('stroke-width', '1.5');
             svg.setAttribute('stroke-linecap', 'round');
             svg.setAttribute('stroke-linejoin', 'round');

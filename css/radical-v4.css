@@ -1705,14 +1705,13 @@ body {
 }
 
 /* ============================================
-   SECURITY PAGE REDESIGN V3 - REFINED (Borders & Layout)
+   SECURITY PAGE REDESIGN V4 - BLUE GLASS & ICONS
    ============================================ */
 
 /* Main Grid Container override */
 .section_security ._2grid-col {
     display: grid !important;
-    /* Adjusted layout: Fixed width sidebar to avoid wasted space. 
-       Using 320px gives the image enough breathing room but maximizes content area. */
+    /* Fixed width sidebar 320px */
     grid-template-columns: 320px 1fr !important;
     gap: 40px !important;
     align-items: start !important;
@@ -1731,7 +1730,6 @@ body {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 20px !important;
-    /* Slightly tighter gap for denser feel */
     width: 100% !important;
     perspective: 1000px;
 }
@@ -1742,18 +1740,19 @@ body {
     }
 }
 
-/* CARD DESIGN - REFINED BORDERS */
+/* CARD DESIGN - BLUE GLASS AESTHETIC */
 .section_security .services-security_item {
-    background: rgba(255, 255, 255, 0.7) !important;
-    /* Slightly more opaque */
+    /* Subtle Blue Glass Gradient (matches the favored Medical Device look) */
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 242, 255, 0.7) 100%) !important;
+
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
-    /* Clearer border as requested - slightly darker grey */
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+
+    /* Default border is now slightly removed from pure grey to subtle blue-grey */
+    border: 1px solid rgba(59, 130, 246, 0.15) !important;
     border-radius: 16px !important;
-    /* Slightly smaller radius for sharper look */
-    padding: 28px !important;
-    /* Optimized padding */
+    padding: 32px !important;
+    /* Generous padding */
     margin: 0 !important;
     position: relative !important;
     overflow: hidden !important;
@@ -1763,20 +1762,21 @@ body {
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
-    gap: 12px !important;
+    gap: 16px !important;
+    /* Space between Icon and Text */
 
     transform: translateZ(0) !important;
     will-change: transform;
-    /* Hint for performance */
 }
 
-/* Simplified Spotlight: Just a background gradient that moves */
+/* Spotlight Glow */
 .section_security .services-security_item::after {
     content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(600px circle at var(--mouse-x, 100px) var(--mouse-y, 100px),
-            rgba(59, 130, 246, 0.06),
+            rgba(59, 130, 246, 0.1),
+            /* Slightly stronger spotlight */
             transparent 40%);
     opacity: 0;
     transition: opacity 0.4s;
@@ -1789,31 +1789,26 @@ body {
 }
 
 .section_security .services-security_item:hover {
-    /* REMOVED SCALE to fix text blurriness */
     transform: translateY(-4px) !important;
-    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04) !important;
-    border-color: rgba(59, 130, 246, 0.4) !important;
-    /* Blue tint on hover border */
-    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 12px 32px -8px rgba(59, 130, 246, 0.15), 0 4px 8px -4px rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    /* Clearer blue border on hover */
+    background: linear-gradient(145deg, rgba(255, 255, 255, 1) 0%, rgba(240, 248, 255, 0.9) 100%) !important;
 }
 
 /* ASYMMETRIC GRID RHYTHM (Bento) */
-/* 1st item big */
 .section_security .services-security_item:nth-child(1) {
     grid-column: span 2;
 }
 
-/* 6th item big */
 .section_security .services-security_item:nth-child(6) {
     grid-column: span 2;
 }
 
-/* 11th item big */
 .section_security .services-security_item:nth-child(11) {
     grid-column: span 2;
 }
 
-/* Tablet/Mobile reset grid items */
 @media (max-width: 767px) {
     .section_security .services-security_item:nth-child(n) {
         grid-column: span 1 !important;
@@ -1823,30 +1818,33 @@ body {
 /* ICON STYLING */
 .security-icon {
     display: block !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    /* Prevent squashing */
     margin-bottom: 4px !important;
-    filter: drop-shadow(0 4px 4px rgba(59, 130, 246, 0.2));
+    filter: drop-shadow(0 4px 6px rgba(59, 130, 246, 0.25));
     transition: transform 0.3s ease;
 }
 
 .services-security_item:hover .security-icon {
-    transform: scale(1.05) rotate(3deg);
+    transform: scale(1.1) rotate(5deg);
 }
 
 /* Typography Overrides */
 .services-security_item .heading-style-h4 {
     color: #111827 !important;
-    /* Darker gray-900 */
-    font-size: 1.15rem !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em !important;
+    font-size: 1.25rem !important;
+    /* Restored size */
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
     margin: 0 !important;
 }
 
 .services-security_item p {
     color: #4b5563 !important;
-    /* Gray-600 */
-    font-size: 0.925rem !important;
-    line-height: 1.55 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
     margin: 0 !important;
 }
 
