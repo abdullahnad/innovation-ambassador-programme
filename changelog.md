@@ -9,8 +9,13 @@ All notable changes to this project will be documented in this file.
 - **Mobile Optimization**: Configured decorative shapes to hide on mobile (<768px) to reduce crowding.
 
 ### Optimization
-- **Performance**: Reduced initial load by ~6MB by setting `preload="none"` on large video assets. Added `fetchpriority="high"` to LCP image.
-- **Accessibility**: Added `lang="en"` to HTML root and `aria-label` to social links for screen readers.
+- **Performance (Speed)**:
+  - **LCP Optimization**: Added `fetchpriority="high"` and `srcset` to Hero Video Thumbnail for faster paint.
+  - **Render Blocking**: Deferred `webfont.js` and `tab-rotation.min.js` to unblock initial rendering.
+  - **Payload Reduction**: Changed Video preload to `none` (saving ~6MB).
+  - **Image Sizing**: Optimized `sizes` attribute for partner logos to serve smaller images on mobile.
+- **Accessibility**:
+  - Added `lang="en"` to HTML tag and `aria-label` to social links.
 
 ### Bug Fixes
 - **Card Corners**: Fixed "grey square corners" artifact on Tabs and Testimonials by enforcing transparency and matching border-radius on all parent containers.
