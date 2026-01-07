@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file.
 - **Hero Section**: Added 6 custom floating geometric shapes (`.hero-shape`) for visual depth.
 - **Mobile Optimization**: Configured decorative shapes to hide on mobile (<768px) to reduce crowding.
 
+### Optimization
+- **Performance**: Reduced initial load by ~6MB by setting `preload="none"` on large video assets. Added `fetchpriority="high"` to LCP image.
+- **Accessibility**: Added `lang="en"` to HTML root and `aria-label` to social links for screen readers.
+
 ### Bug Fixes
 - **Card Corners**: Fixed "grey square corners" artifact on Tabs and Testimonials by enforcing transparency and matching border-radius on all parent containers.
 - **Partner Logos**: Removed greyscale filter to restore full color branding for partners.
