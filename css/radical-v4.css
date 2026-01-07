@@ -1702,16 +1702,19 @@ body {
 .services-security_item p,
 .services-item_wrapper p {
     color: var(--gp-gray-700) !important;
-}/* ============================================
-   SECURITY PAGE REDESIGN V2 - SPOTLIGHT & ICONS
+}
+
+/* ============================================
+   SECURITY PAGE REDESIGN V3 - REFINED (Borders & Layout)
    ============================================ */
 
 /* Main Grid Container override */
 .section_security ._2grid-col {
     display: grid !important;
-    grid-template-columns: 1fr 2fr !important;
-    /* Sidebar vs Content ratio 1:2 for more space */
-    gap: 48px !important;
+    /* Adjusted layout: Fixed width sidebar to avoid wasted space. 
+       Using 320px gives the image enough breathing room but maximizes content area. */
+    grid-template-columns: 320px 1fr !important;
+    gap: 40px !important;
     align-items: start !important;
     position: relative !important;
 }
@@ -1719,7 +1722,7 @@ body {
 @media (max-width: 991px) {
     .section_security ._2grid-col {
         grid-template-columns: 1fr !important;
-        gap: 40px !important;
+        gap: 32px !important;
     }
 }
 
@@ -1727,39 +1730,44 @@ body {
 .security_wrapper {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 24px !important;
-    /* Increased gap */
+    gap: 20px !important;
+    /* Slightly tighter gap for denser feel */
     width: 100% !important;
     perspective: 1000px;
 }
 
-@media (max-width: 479px) {
+@media (max-width: 767px) {
     .security_wrapper {
         grid-template-columns: 1fr !important;
     }
 }
 
-/* SPOTLIGHT CARD DESIGN */
+/* CARD DESIGN - REFINED BORDERS */
 .section_security .services-security_item {
-    background: rgba(255, 255, 255, 0.6) !important;
-    /* Higher translucency */
-    backdrop-filter: blur(24px) !important;
-    -webkit-backdrop-filter: blur(24px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.4) !important;
-    border-radius: 20px !important;
-    padding: 32px !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    /* Slightly more opaque */
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    /* Clearer border as requested - slightly darker grey */
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 16px !important;
+    /* Slightly smaller radius for sharper look */
+    padding: 28px !important;
+    /* Optimized padding */
     margin: 0 !important;
     position: relative !important;
     overflow: hidden !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
 
     /* Flex for Icon */
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
-    gap: 16px !important;
+    gap: 12px !important;
 
     transform: translateZ(0) !important;
+    will-change: transform;
+    /* Hint for performance */
 }
 
 /* Simplified Spotlight: Just a background gradient that moves */
@@ -1768,10 +1776,10 @@ body {
     position: absolute;
     inset: 0;
     background: radial-gradient(600px circle at var(--mouse-x, 100px) var(--mouse-y, 100px),
-            rgba(59, 130, 246, 0.08),
+            rgba(59, 130, 246, 0.06),
             transparent 40%);
     opacity: 0;
-    transition: opacity 0.5s;
+    transition: opacity 0.4s;
     pointer-events: none;
     z-index: -1;
 }
@@ -1781,10 +1789,12 @@ body {
 }
 
 .section_security .services-security_item:hover {
-    transform: translateY(-4px) scale(1.01) !important;
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1) !important;
-    border-color: rgba(255, 255, 255, 0.8) !important;
-    background: rgba(255, 255, 255, 0.85) !important;
+    /* REMOVED SCALE to fix text blurriness */
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+    /* Blue tint on hover border */
+    background: rgba(255, 255, 255, 0.9) !important;
 }
 
 /* ASYMMETRIC GRID RHYTHM (Bento) */
@@ -1803,8 +1813,8 @@ body {
     grid-column: span 2;
 }
 
-/* Mobile reset */
-@media (max-width: 479px) {
+/* Tablet/Mobile reset grid items */
+@media (max-width: 767px) {
     .section_security .services-security_item:nth-child(n) {
         grid-column: span 1 !important;
     }
@@ -1813,28 +1823,30 @@ body {
 /* ICON STYLING */
 .security-icon {
     display: block !important;
-    margin-bottom: 8px !important;
-    filter: drop-shadow(0 4px 6px rgba(59, 130, 246, 0.3));
+    margin-bottom: 4px !important;
+    filter: drop-shadow(0 4px 4px rgba(59, 130, 246, 0.2));
     transition: transform 0.3s ease;
 }
 
 .services-security_item:hover .security-icon {
-    transform: scale(1.1) rotate(5deg);
+    transform: scale(1.05) rotate(3deg);
 }
 
 /* Typography Overrides */
 .services-security_item .heading-style-h4 {
-    color: #1a1a1a !important;
-    font-size: 1.25rem !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.02em !important;
+    color: #111827 !important;
+    /* Darker gray-900 */
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
     margin: 0 !important;
 }
 
 .services-security_item p {
-    color: #4a5568 !important;
-    font-size: 0.95rem !important;
-    line-height: 1.6 !important;
+    color: #4b5563 !important;
+    /* Gray-600 */
+    font-size: 0.925rem !important;
+    line-height: 1.55 !important;
     margin: 0 !important;
 }
 
