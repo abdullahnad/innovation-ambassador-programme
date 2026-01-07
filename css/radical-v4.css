@@ -1874,3 +1874,4 @@ body {
 .services-security_line {
     display: none !important;
 }
+@media screen and (max-width: 768px) { .hero-shape { display: none !important; } }
