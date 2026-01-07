@@ -674,8 +674,9 @@ body {
 }
 
 .trusted-swiper-img {
-    filter: grayscale(100%) brightness(0.8) !important;
-    opacity: 0.6 !important;
+    filter: none !important;
+    /* Restore colors */
+    opacity: 1 !important;
     transition: all 0.4s var(--ease-out-expo) !important;
 }
 
