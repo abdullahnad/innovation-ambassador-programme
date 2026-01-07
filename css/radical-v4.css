@@ -582,22 +582,21 @@ body {
     opacity: 1;
 }
 
-/* Product Screenshot Images - NO background changes, keep transparent */
+/* Product Screenshot Images - FULLY TRANSPARENT, NO CARD EFFECT */
+/* NO shadows, NO borders, NO backgrounds - just the raw transparent image */
 .services_image {
-    border-radius: 16px !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
-    transition: all 0.5s var(--ease-out-expo) !important;
     max-width: 100% !important;
     height: auto !important;
     display: block;
-    position: relative;
-    z-index: 1;
-    /* DO NOT add background - images may have transparent bg */
+    /* NO shadow, NO border-radius, NO background - keep image transparency */
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
 }
 
 .services_image:hover {
-    transform: translateY(-8px) scale(1.02) !important;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12) !important;
+    /* Subtle scale only, no shadow */
+    transform: scale(1.02) !important;
 }
 
 /* Fix text positioning in services cards */
