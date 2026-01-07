@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-01-07] V5 - Final Polish & Critical Fixes
+### Visual Polish
+- **Security Page**: Refined cards to "Blue Glass" aesthetic with consistent spacing and solid stroke icons (V16).
+- **Hero Section**: Added 6 custom floating geometric shapes (`.hero-shape`) for visual depth.
+- **Mobile Optimization**: Configured decorative shapes to hide on mobile (<768px) to reduce crowding.
+
+### Bug Fixes
+- **Card Corners**: Fixed "grey square corners" artifact on Tabs and Testimonials by enforcing transparency and matching border-radius on all parent containers.
+- **Partner Logos**: Removed greyscale filter to restore full color branding for partners.
+- **Broken Assets**: Fixed missing ISO 27001 logo by correcting file path and committing the missing asset to Git.
+- **Visual Glitches**: Resolved card-within-card transparency issues and text readability in CTA.
+
+### Code
+- Updated `css/radical-v4.css` with mobile media queries and clipper fixes.
+- Updated `js/radical-v4.js` to handle icon visibility reliably.
+
 ## [2026-01-07] V4 - Radical Award-Winning Redesign
 ### Added
 - **NEW** `css/radical-v4.css` (750+ lines) - Complete radical redesign:
