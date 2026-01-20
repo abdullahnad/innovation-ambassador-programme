@@ -478,23 +478,42 @@ body {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
+/* Glass Tab Menu Container */
+.tab-menu,
+.w-tab-menu {
+    background: linear-gradient(135deg, rgba(240, 249, 255, 0.8) 0%, rgba(230, 244, 249, 0.7) 50%, rgba(254, 244, 242, 0.6) 100%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-radius: 100px !important;
+    padding: 8px !important;
+    border: 1px solid rgba(155, 212, 227, 0.3) !important;
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
 .tab-link {
     border-radius: 100px !important;
     padding: 16px 32px !important;
     transition: all 0.4s var(--ease-out-expo) !important;
     font-weight: 500 !important;
     color: var(--gp-gray-500) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
 }
 
 .tab-link:hover {
     color: var(--gp-blue) !important;
-    background: rgba(14, 114, 183, 0.08) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(155, 212, 227, 0.4) !important;
+    box-shadow: 0 2px 12px rgba(14, 114, 183, 0.1) !important;
 }
 
 .tab-link.w--current {
     background: linear-gradient(135deg, var(--gp-blue) 0%, var(--gp-blue-light) 100%) !important;
     color: white !important;
     box-shadow: 0 4px 20px rgba(14, 114, 183, 0.35) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 
 .tab-link.w--current div {
@@ -866,6 +885,29 @@ body {
 .cta_wrapper p {
     color: var(--gp-gray-700) !important;
     font-size: 1.1rem;
+}
+
+/* Larger CTA Button for proportional sizing */
+.cta_wrapper .btn.link-block._w-inline-block.big,
+.cta-button_wrapper .btn.link-block._w-inline-block.big {
+    padding: 1.5rem 4rem !important;
+    font-size: 1.25rem !important;
+    overflow: hidden !important;
+}
+
+/* Fix text scroll animation overflow for larger CTA button */
+.cta_wrapper .btn-text-content,
+.cta-button_wrapper .btn-text-content {
+    height: 1.25em !important;
+    line-height: 1.25 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.cta_wrapper .button-text,
+.cta-button_wrapper .button-text {
+    line-height: 1.25 !important;
 }
 
 /* ============================================
