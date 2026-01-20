@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-01-20] Visual Refinements & Polish
+### Improved
+- **Hero Text Animation**: Smoothed out the "End the 8am rush. Forever." typewriter animation.
+  - Reduced typing speed from 70ms to 40ms for better fluidity.
+  - Added smooth CSS transitions with expo easing to text elements.
+  - Added `<br>` tag before "Forever" to ensure it always starts on a new line, eliminating jerky wrapping.
+- **CTA Section**: 
+  - Increased "Book a Demo" button size (padding: 1.5rem 4rem, font-size: 1.25rem) for better proportionality.
+  - Fixed scrolling text animation clipping by enforcing explicit line-height and overflow hidden.
+- **Navigation**: Updated Tab bubbles to use Glassmorphism styling (gradient background, blur, borders) matching the CTA card design.
+
+### Fixed
+- **Mobile Layout**: Fixed Hero Video overlapping the CTA button on mobile breakpoints (<991px) by resetting its negative top margin.
+
 ## [2026-01-20] Infrastructure & Verification
 ### Added
 - Verified local deployment on `localhost:8000` using Python HTTP server.

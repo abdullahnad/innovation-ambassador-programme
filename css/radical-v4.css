@@ -1935,3 +1935,10 @@ body {
         display: none !important;
     }
 }
+
+/* Fix hero video overlapping button on mobile */
+@media (max-width: 991px) {
+    .hero_video {
+        margin-top: 0 !important;
+    }
+}
