@@ -245,7 +245,15 @@ body {
     animation: textShimmer 8s ease-in-out infinite;
     background-size: 200% 200%;
     padding-right: 0.05em;
-    /* Prevent right-side clipping from negative letter-spacing */
+    /* Smooth transition for Webflow's loading animation */
+    transition: transform 1s var(--ease-out-expo), opacity 0.8s var(--ease-out-expo) !important;
+    will-change: transform, opacity;
+}
+
+/* Typed words (Forever) - smooth transition */
+.typed-words {
+    transition: transform 1s var(--ease-out-expo), opacity 0.8s var(--ease-out-expo) !important;
+    will-change: transform, opacity;
 }
 
 @keyframes textShimmer {
