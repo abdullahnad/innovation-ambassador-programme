@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-01-20] Infrastructure & Verification
+### Added
+- Verified local deployment on `localhost:8000` using Python HTTP server.
+- Confirmed all assets (CSS, JS, Images) load correctly without errors.
+- Validated landing page content and responsive layout in a local environment.
+
+## [2026-01-12] Design Guide Documentation
+### Added
+- **NEW** `design_guide.md` - Comprehensive design system documentation (1000+ lines) including:
+  - Complete color palette with hex codes and usage guidelines
+  - Typography specifications (font stack, sizes, weights, line heights)
+  - CSS variables for consistent theming
+  - Glassmorphism effects (standard, premium, navigation)
+  - Button styles (primary coral, secondary blue)
+  - Card components (feature cards, testimonial cards, blue glass cards)
+  - Hero section design with mesh gradients and morphing blobs
+  - CTA section design ("Ready to Transform Your Practice?" style)
+  - Blue glass bento cards (Security page style)
+  - Floating decorative shapes with animations
+  - Animation easing curves and scroll reveal effects
+  - Shadow and glow specifications
+  - Responsive breakpoints and mobile adjustments
+  - Accessibility considerations (reduced motion, focus states)
+  - Quick start HTML/CSS template
+
 ## [2026-01-07] V5 - Final Polish & Critical Fixes
 ### Visual Polish
 - **Security Page**: Refined cards to "Blue Glass" aesthetic with consistent spacing and solid stroke icons (V16).

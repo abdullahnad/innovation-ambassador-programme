@@ -1316,12 +1316,15 @@ a,
         }
       }
 
-      // Click handler on wrapper (thumbnail or play button)
+      // Click handler on wrapper (thumbnail or play button) - TOGGLE play/pause
       wrapper.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
         if (video.paused) {
           playVideo();
+        } else {
+          video.pause();
+          showThumb();
         }
       });
 
