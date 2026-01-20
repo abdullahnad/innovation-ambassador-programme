@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - **Mobile Layout**: Fixed Hero Video overlapping the CTA button on mobile breakpoints (<991px) by resetting its negative top margin.
+- **FAQ Content**: Fixed a typo in the pricing FAQ (removed redundant "is").
 
 ## [2026-01-20] Infrastructure & Verification
 ### Added
