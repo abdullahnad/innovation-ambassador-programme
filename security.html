@@ -44,19 +44,28 @@
       border-top: 1px solid rgba(155, 212, 227, 0.3);
     }
 
-    /* EMERGENCY MOBILE FIX FOR SECURITY CARDS */
-    @media screen and (max-width: 768px) {
-      .services-security_item {
+    /* EMERGENCY MOBILE FIX FOR SECURITY CARDS - DEFINITIVE */
+    @media screen and (max-width: 991px) {
+
+      /* Force reveal the container if the script fails */
+      .section_security ._2grid-col,
+      .section_security .security_wrapper,
+      .section_security .services-security_item {
         opacity: 1 !important;
         visibility: visible !important;
         display: flex !important;
+        transform: none !important;
+        -webkit-transform: none !important;
+        transition: none !important;
+      }
+
+      .services-security_item {
         background: #ffffff !important;
         background-color: #ffffff !important;
         z-index: 9999 !important;
-        transform: none !important;
-        -webkit-transform: none !important;
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
+        border: 1px solid rgba(59, 130, 246, 0.2) !important;
       }
 
       .services-item_wrapper,
@@ -65,6 +74,12 @@
         visibility: visible !important;
         color: #111827 !important;
         /* Force dark text */
+      }
+
+      /* Disable the reveal effect on mobile for security page */
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
