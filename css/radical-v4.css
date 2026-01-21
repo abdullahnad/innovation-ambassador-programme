@@ -1821,7 +1821,7 @@ body {
 .section_security .services-security_item {
     /* Subtle Blue Glass Gradient (matches the favored Medical Device look) */
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 242, 255, 0.7) 100%) !important;
-    
+
     /* Fallback for browsers that don't support backdrop-filter or if it's too heavy for mobile */
     background-color: #ffffff !important;
     background: linear-gradient(145deg, #ffffff 0%, #f0f7ff 100%) !important;
@@ -1948,6 +1948,7 @@ body {
         margin-top: 0 !important;
     }
 }
+
 /* NUCLEAR FIX FOR SECURITY CARD VISIBILITY ON MOBILE */
 @media screen and (max-width: 768px) {
     .section_security .services-security_item {
@@ -1965,6 +1966,28 @@ body {
 }
 
 /* Fix harsh white border on partners loop/banner */
-.overlay-left, .overlay-right {
+.overlay-left,
+.overlay-right {
     display: none !important;
+}
+
+/* Mobile layout fix for Partners section to prevent text overlap */
+@media screen and (max-width: 768px) {
+    .partners_wrapper {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+    }
+
+    .partners-title {
+        width: 100% !important;
+        margin-bottom: 8px !important;
+        text-align: left !important;
+    }
+
+    .marquee {
+        width: 100% !important;
+        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent) !important;
+        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent) !important;
+    }
 }
