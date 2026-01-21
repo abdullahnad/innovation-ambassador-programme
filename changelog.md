@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026-01-21] Privacy Policy & Terms of Service Page
+### Added
+- **NEW** `privacy-policy.html` - Combined Privacy Policy and Terms of Service page:
+  - Privacy Policy with 10 sections covering GDPR compliance, data handling, user rights
+  - Terms of Service with 11 sections covering service terms, medical disclaimers, liability
+  - Blue glass card design matching the website's premium glassmorphism aesthetic
+  - Responsive layout with mobile-optimized styling
+- Added "Privacy Policy" link to footer navigation on all pages (`index.html`, `security.html`, `our-partners.html`)
+
+### Updated
+- Added data ownership clarification: "GP practices using our service retain full ownership of their patient data at all times"
+- Added support hours to Terms of Service: 9:00am - 5:00pm GMT/BST weekdays
+- Removed incorrect MHRA registration claim (GP Triage uses Infermedica's registered module, not directly registered)
+
 ## [2026-01-21] Security Page Mobile Visibility Fix
 - Fixed an issue where glass cards on the `security.html` page were invisible on mobile devices.
 - Forced `opacity: 1 !important` on `.services-security_item` to override lingering animation styles.
