@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026-01-21] Security Page Mobile Visibility Fix
+- Fixed an issue where glass cards on the `security.html` page were invisible on mobile devices.
+- Forced `opacity: 1 !important` on `.services-security_item` to override lingering animation styles.
+- Added background color fallbacks for `backdrop-filter` compatibility on mobile browsers.
+- Optimized performance by adding `will-change: opacity` to relevant cards.
+
 All notable changes to this project will be documented in this file.
 
 ## [2026-01-20] Visual Refinements & Polish
