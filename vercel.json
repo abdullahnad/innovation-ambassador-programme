@@ -9,6 +9,10 @@
       "destination": "/security.html"
     },
     {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
       "source": "/style-guide",
       "destination": "/style-guide.html"
     },
@@ -33,6 +37,11 @@
       "permanent": true
     },
     {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
       "source": "/style-guide.html",
       "destination": "/style-guide",
       "permanent": true
@@ -49,4 +58,3 @@
     }
   ]
 }
-
