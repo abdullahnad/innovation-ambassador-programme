@@ -1963,3 +1963,8 @@ body {
         z-index: 10 !important;
     }
 }
+
+/* Fix harsh white border on partners loop/banner */
+.overlay-left, .overlay-right {
+    display: none !important;
+}
