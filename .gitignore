@@ -6,3 +6,4 @@ build/
 .gemini/
 brain/
 *.log
+.vercel
