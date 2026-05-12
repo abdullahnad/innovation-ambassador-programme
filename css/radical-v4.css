@@ -79,6 +79,11 @@ body {
     background: linear-gradient(180deg, var(--gp-white) 0%, var(--gp-off-white) 100%);
 }
 
+/* Allow headline descenders (e.g. “g” in triage) to render without changing spacing */
+.section_hero {
+    overflow-y: visible !important;
+}
+
 /* Animated Gradient Mesh Background */
 .section_hero::before {
     content: '';
@@ -232,6 +237,11 @@ body {
     overflow: visible !important;
 }
 
+/* Hero only: give the headline line box a touch more room so descenders aren’t clipped */
+.section_hero .heading-style-h1 {
+    line-height: 1 !important;
+}
+
 /* Animated gradient for hero text words */
 .hero-text1,
 .hero-text2,
@@ -295,7 +305,7 @@ body {
 .typed-words::after {
     content: '';
     position: absolute;
-    bottom: 0;
+    bottom: -0.14em;
     left: 0;
     right: 0;
     height: 8px;
@@ -317,6 +327,17 @@ body {
         opacity: 1;
         transform: scaleX(1);
     }
+}
+
+/* Nudge “Forever” down slightly so “triage” descenders aren’t clipped; keeps hero line-height unchanged */
+.section_hero .heading-style-h1 .typed-words {
+    margin-top: 0.22em;
+    line-height: 0.85;
+}
+
+/* Prevent descender clipping on “triage” (e.g. the “g”) without changing headline line-height */
+.section_hero .heading-style-h1 .hero-text3 {
+    padding-bottom: 0.08em;
 }
 
 /* Hero Subtitle */

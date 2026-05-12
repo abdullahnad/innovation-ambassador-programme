@@ -148,7 +148,7 @@
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        const offset = 100; // Account for fixed nav
+        const offset = 100; // Match original landing page feel for fixed nav
         const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
         
         window.scrollTo({
