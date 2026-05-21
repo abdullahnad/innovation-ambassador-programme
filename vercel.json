@@ -13,6 +13,10 @@
       "destination": "/privacy-policy.html"
     },
     {
+      "source": "/modern-slavery-statement",
+      "destination": "/modern-slavery-statement.html"
+    },
+    {
       "source": "/style-guide",
       "destination": "/style-guide.html"
     },
@@ -39,6 +43,11 @@
     {
       "source": "/privacy-policy.html",
       "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/modern-slavery-statement.html",
+      "destination": "/modern-slavery-statement",
       "permanent": true
     },
     {
