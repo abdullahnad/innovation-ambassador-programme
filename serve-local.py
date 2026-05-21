@@ -9,6 +9,7 @@ REWRITES = {
     "/security": "/security.html",
     "/privacy-policy": "/privacy-policy.html",
     "/modern-slavery-statement": "/modern-slavery-statement.html",
+    "/carbon-reduction-plan": "/carbon-reduction-plan.html",
     "/style-guide": "/style-guide.html",
     "/401": "/401.html",
     "/404": "/404.html",

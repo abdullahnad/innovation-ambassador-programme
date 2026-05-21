@@ -17,6 +17,10 @@
       "destination": "/modern-slavery-statement.html"
     },
     {
+      "source": "/carbon-reduction-plan",
+      "destination": "/carbon-reduction-plan.html"
+    },
+    {
       "source": "/style-guide",
       "destination": "/style-guide.html"
     },
@@ -48,6 +52,11 @@
     {
       "source": "/modern-slavery-statement.html",
       "destination": "/modern-slavery-statement",
+      "permanent": true
+    },
+    {
+      "source": "/carbon-reduction-plan.html",
+      "destination": "/carbon-reduction-plan",
       "permanent": true
     },
     {
