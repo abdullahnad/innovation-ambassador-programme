@@ -100,202 +100,16 @@
       50% { transform: scale(1.08); opacity: 0.85; }
     }
 
-    /* ---------- Morphing blurred blobs (from gptriage.com hero) ---------- */
-    .bg-blob {
-      position: fixed;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .bg-blob-1 {
-      width: 800px; height: 800px;
-      top: -340px; right: -220px;
-      background: linear-gradient(135deg, rgba(155, 212, 227, 0.55) 0%, rgba(14, 114, 183, 0.28) 100%);
-      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-      filter: blur(80px);
-      animation: morphBlob1 20s ease-in-out infinite;
-    }
-    .bg-blob-2 {
-      width: 500px; height: 500px;
-      bottom: -180px; left: -120px;
-      background: linear-gradient(135deg, rgba(14, 114, 183, 0.35) 0%, rgba(155, 212, 227, 0.18) 100%);
-      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-      filter: blur(60px);
-      animation: morphBlob2 25s ease-in-out infinite reverse;
-    }
-    .bg-blob-3 {
-      width: 320px; height: 320px;
-      top: 45%; left: 58%;
-      background: radial-gradient(circle, rgba(252, 141, 113, 0.32) 0%, transparent 70%);
-      border-radius: 50%;
-      filter: blur(50px);
-      animation: floatBlob 18s ease-in-out infinite;
-    }
-    @keyframes morphBlob1 {
-      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: translate(0, 0) rotate(0deg); }
-      25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: translate(50px, 30px) rotate(90deg); }
-      50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; transform: translate(-30px, 50px) rotate(180deg); }
-      75% { border-radius: 60% 40% 60% 30% / 70% 30% 50% 60%; transform: translate(20px, -20px) rotate(270deg); }
-    }
-    @keyframes morphBlob2 {
-      0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: translate(0, 0) scale(1); }
-      33% { border-radius: 70% 30% 50% 50% / 30% 70% 40% 60%; transform: translate(30px, -30px) scale(1.1); }
-      66% { border-radius: 50% 50% 30% 70% / 60% 40% 70% 30%; transform: translate(-20px, 20px) scale(0.9); }
-    }
-    @keyframes floatBlob {
-      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-      25% { transform: translate(-40px, 30px) scale(1.1); opacity: 0.8; }
-      50% { transform: translate(30px, -20px) scale(0.9); opacity: 0.7; }
-      75% { transform: translate(-20px, -30px) scale(1.05); opacity: 0.9; }
-    }
-
-    /* ---------- Visible floating shapes (from gptriage.com hero) ---------- */
-    .bg-shapes {
+    /* ---------- Decorative background ----------
+       Reuses the shared .hero-blob-* / .hero-shape-* component (and its
+       keyframes) from radical-v4.css instead of re-declaring it. The fixed
+       .roi-bg wrapper keeps the effect full-page behind the calculator. */
+    .roi-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
-      pointer-events: none;
       overflow: hidden;
-    }
-    .bg-shape { position: absolute; pointer-events: none; }
-
-    .bg-shape-circle {
-      width: 80px; height: 80px;
-      border: 3px solid var(--gp-cyan); border-radius: 50%;
-      top: 18%; right: 12%;
-      animation: floatShape1 8s ease-in-out infinite; opacity: 0.55;
-    }
-    .bg-shape-square {
-      width: 60px; height: 60px;
-      border: 3px solid var(--gp-blue); border-radius: 8px;
-      top: 62%; right: 22%;
-      animation: floatShape2 10s ease-in-out infinite; opacity: 0.45; transform-origin: center;
-    }
-    .bg-shape-triangle {
-      width: 0; height: 0;
-      border-left: 35px solid transparent; border-right: 35px solid transparent;
-      border-bottom: 60px solid var(--gp-coral);
-      top: 30%; left: 7%;
-      animation: floatShape3 12s ease-in-out infinite; opacity: 0.4;
-    }
-    .bg-shape-ring {
-      width: 120px; height: 120px;
-      border: 4px solid rgba(155, 212, 227, 0.5); border-radius: 50%;
-      bottom: 22%; left: 10%;
-      animation: floatShape4 15s ease-in-out infinite; opacity: 0.4;
-    }
-    .bg-shape-dots {
-      width: 8px; height: 8px;
-      background: var(--gp-blue); border-radius: 50%;
-      top: 45%; right: 7%;
-      animation: floatShape5 6s ease-in-out infinite; opacity: 0.65;
-      box-shadow: 20px 15px 0 var(--gp-cyan), 40px 5px 0 var(--gp-coral), 15px 35px 0 var(--gp-blue);
-    }
-    .bg-shape-cross {
-      width: 40px; height: 40px;
-      top: 75%; right: 33%;
-      animation: floatShape6 9s ease-in-out infinite; opacity: 0.5;
-    }
-    .bg-shape-cross::before, .bg-shape-cross::after {
-      content: ''; position: absolute; background: var(--gp-cyan); border-radius: 2px;
-    }
-    .bg-shape-cross::before { width: 100%; height: 4px; top: 50%; transform: translateY(-50%); }
-    .bg-shape-cross::after { width: 4px; height: 100%; left: 50%; transform: translateX(-50%); }
-    .bg-shape-diamond {
-      width: 50px; height: 50px;
-      border: 3px solid var(--gp-blue);
-      top: 14%; left: 16%;
-      transform: rotate(45deg);
-      animation: floatShape7 11s ease-in-out infinite; opacity: 0.45;
-    }
-    .bg-shape-circle-small {
-      width: 40px; height: 40px;
-      background: rgba(155, 212, 227, 0.4); border-radius: 50%;
-      top: 54%; left: 4%;
-      animation: floatShape8 7s ease-in-out infinite; opacity: 0.55;
-    }
-    .bg-shape-hex {
-      width: 70px; height: 70px;
-      border: 2px solid var(--gp-coral); border-radius: 20%;
-      bottom: 34%; right: 9%;
-      animation: floatShape9 13s ease-in-out infinite; opacity: 0.4;
-    }
-    .bg-shape-plus {
-      width: 30px; height: 30px;
-      top: 82%; left: 24%;
-      animation: floatShape10 8s ease-in-out infinite; opacity: 0.5;
-    }
-    .bg-shape-plus::before, .bg-shape-plus::after {
-      content: ''; position: absolute; background: var(--gp-blue); border-radius: 3px;
-    }
-    .bg-shape-plus::before { width: 100%; height: 6px; top: 50%; transform: translateY(-50%); }
-    .bg-shape-plus::after { width: 6px; height: 100%; left: 50%; transform: translateX(-50%); }
-    .bg-shape-arc {
-      width: 100px; height: 100px;
-      border: 4px solid transparent; border-top-color: var(--gp-cyan); border-right-color: var(--gp-cyan);
-      border-radius: 50%;
-      top: 40%; right: 4%;
-      animation: floatShape11 14s ease-in-out infinite; opacity: 0.35;
-    }
-    .bg-shape-line {
-      width: 80px; height: 4px;
-      background: linear-gradient(90deg, var(--gp-blue), var(--gp-cyan)); border-radius: 2px;
-      bottom: 18%; left: 34%;
-      animation: floatShape12 10s ease-in-out infinite; opacity: 0.45;
-    }
-
-    @keyframes floatShape1 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(-20px, 15px) rotate(90deg); }
-      50% { transform: translate(10px, -10px) rotate(180deg); }
-      75% { transform: translate(-10px, -20px) rotate(270deg); }
-    }
-    @keyframes floatShape2 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      33% { transform: translate(25px, -20px) rotate(45deg) scale(1.1); }
-      66% { transform: translate(-15px, 15px) rotate(-45deg) scale(0.9); }
-    }
-    @keyframes floatShape3 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.4; }
-      50% { transform: translate(30px, -25px) rotate(30deg); opacity: 0.6; }
-    }
-    @keyframes floatShape4 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(20px, -30px) scale(1.1); }
-    }
-    @keyframes floatShape5 {
-      0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-10px, 15px); }
-      50% { transform: translate(15px, 5px); }
-      75% { transform: translate(5px, -10px); }
-    }
-    @keyframes floatShape6 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-20px, 20px) rotate(180deg); }
-    }
-    @keyframes floatShape7 {
-      0%, 100% { transform: rotate(45deg) translate(0, 0); }
-      50% { transform: rotate(45deg) translate(20px, -15px); }
-    }
-    @keyframes floatShape8 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(15px, -20px) scale(1.2); }
-    }
-    @keyframes floatShape9 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-25px, 20px) rotate(90deg); }
-    }
-    @keyframes floatShape10 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      33% { transform: translate(10px, -10px) rotate(45deg); }
-      66% { transform: translate(-10px, 10px) rotate(-45deg); }
-    }
-    @keyframes floatShape11 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-15px, 25px) rotate(180deg); }
-    }
-    @keyframes floatShape12 {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.45; }
-      50% { transform: translate(20px, -10px) rotate(15deg); opacity: 0.65; }
+      pointer-events: none;
     }
 
     .page {
@@ -729,14 +543,6 @@
       .card { padding: 26px; border-radius: 22px; }
     }
 
-    /* On small screens the geometric shapes get cramped — keep only the soft blobs */
-    @media (max-width: 768px) {
-      .bg-shapes { display: none; }
-      .bg-blob-1 { width: 480px; height: 480px; top: -200px; right: -160px; }
-      .bg-blob-2 { width: 340px; height: 340px; }
-      .bg-blob-3 { display: none; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -786,22 +592,22 @@
     </div>
   </div>
   <div class="bg-mesh" aria-hidden="true"></div>
-  <div class="bg-blob bg-blob-1" aria-hidden="true"></div>
-  <div class="bg-blob bg-blob-2" aria-hidden="true"></div>
-  <div class="bg-blob bg-blob-3" aria-hidden="true"></div>
-  <div class="bg-shapes" aria-hidden="true">
-    <div class="bg-shape bg-shape-circle"></div>
-    <div class="bg-shape bg-shape-square"></div>
-    <div class="bg-shape bg-shape-triangle"></div>
-    <div class="bg-shape bg-shape-ring"></div>
-    <div class="bg-shape bg-shape-dots"></div>
-    <div class="bg-shape bg-shape-cross"></div>
-    <div class="bg-shape bg-shape-diamond"></div>
-    <div class="bg-shape bg-shape-circle-small"></div>
-    <div class="bg-shape bg-shape-hex"></div>
-    <div class="bg-shape bg-shape-plus"></div>
-    <div class="bg-shape bg-shape-arc"></div>
-    <div class="bg-shape bg-shape-line"></div>
+  <div class="roi-bg" aria-hidden="true">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-blob-3"></div>
+    <div class="hero-shape hero-shape-circle"></div>
+    <div class="hero-shape hero-shape-square"></div>
+    <div class="hero-shape hero-shape-triangle"></div>
+    <div class="hero-shape hero-shape-ring"></div>
+    <div class="hero-shape hero-shape-dots"></div>
+    <div class="hero-shape hero-shape-cross"></div>
+    <div class="hero-shape hero-shape-diamond"></div>
+    <div class="hero-shape hero-shape-circle-small"></div>
+    <div class="hero-shape hero-shape-hex"></div>
+    <div class="hero-shape hero-shape-plus"></div>
+    <div class="hero-shape hero-shape-arc"></div>
+    <div class="hero-shape hero-shape-line"></div>
   </div>
 
   <main class="page">
