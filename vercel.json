@@ -9,6 +9,10 @@
       "destination": "/security.html"
     },
     {
+      "source": "/savings-calculator",
+      "destination": "/savings-calculator.html"
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/privacy-policy.html"
     },
@@ -42,6 +46,11 @@
     {
       "source": "/security.html",
       "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/savings-calculator.html",
+      "destination": "/savings-calculator",
       "permanent": true
     },
     {
