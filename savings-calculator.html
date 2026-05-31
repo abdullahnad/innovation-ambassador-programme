@@ -38,7 +38,6 @@
       /* Brand colours */
       --gp-blue: #0e72b7;
       --gp-blue-light: #3d9be0;
-      --gp-blue-dark: #0a5a91;
       --gp-oxford: #0b132b;
       --gp-cyan: #9bd4e3;
       --gp-coral: #fc8d71;
@@ -58,9 +57,6 @@
 
       /* Shadows */
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
-      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-      --shadow-glow-cyan: 0 0 80px rgba(155, 212, 227, 0.3);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -826,19 +822,10 @@
         formGuid: '57e0be8c-0155-47d2-9a79-8de9b1189212',
         // EU account -> api-eu1.hsforms.com. Use '' for US accounts (api.hsforms.com).
         dataCenter: 'eu1',
-        // Optional: store the visitor's ROI inputs against the contact.
-        // Each key is a HubSpot contact property's INTERNAL name; the value is a
-        // getter. For these to save, create matching custom contact properties in
-        // HubSpot AND add them as fields on the form. Uncomment what you want.
-        extraFields: {
-          // roi_registered_patients:     () => inputs.patients.value,
-          // roi_triage_minutes_per_day:  () => inputs.minutes.value,
-          // roi_clinicians:              () => inputs.clinicians.value,
-          // roi_annual_salary:           () => inputs.salary.value,
-          // roi_efficiency_saving_pct:   () => CONFIG.efficiencySaving * 100,
-          // roi_net_saving:              () => $('out-net').textContent,
-          // roi_payback:                 () => $('out-payback').textContent,
-        },
+        // Optional: map HubSpot contact-property internal names to value getters
+        // (e.g. roi_net_saving: () => $('out-net').textContent) to store ROI inputs
+        // on the contact. Requires matching custom properties + form fields in HubSpot.
+        extraFields: {},
       },
 
       // Pricing + working-year assumptions
@@ -863,7 +850,6 @@
       salary: $('salary'),
     };
 
-    // Reflect the slider fill + readable value labels
     function paintSlider(el) {
       const min = +el.min, max = +el.max, val = +el.value;
       const pct = ((val - min) / (max - min)) * 100;
@@ -906,7 +892,6 @@
       // Convert annual salary -> cost of one clinician hour
       const hourlyRate = annualSalary / (CONFIG.workingDaysPerYear * CONFIG.hoursPerWorkingDay);
 
-      // Update slider value labels
       $('val-patients').textContent = num0.format(patients);
       $('val-minutes').textContent = formatHoursMinutes(minutes);
       $('val-clinicians').textContent = clinicians;
@@ -924,7 +909,6 @@
       const netSaving = annualSavings - investment;
       const roi = investment > 0 ? annualSavings / investment : 0;
 
-      // Paint results
       const netEl = $('out-net');
       netEl.textContent = gbp0.format(netSaving);
       netEl.classList.toggle('positive', netSaving >= 0);
@@ -936,7 +920,6 @@
       payback(describePayback(investment, annualSavings));
     }
 
-    // Wire up sliders
     Object.values(inputs).forEach((el) => {
       paintSlider(el);
       el.addEventListener('input', () => { paintSlider(el); calculate(); });
