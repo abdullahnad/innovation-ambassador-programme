@@ -9,6 +9,10 @@
       "destination": "/security.html"
     },
     {
+      "source": "/roi-calculator",
+      "destination": "/roi-calculator.html"
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/privacy-policy.html"
     },
@@ -34,6 +38,11 @@
     {
       "source": "/security.html",
       "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/roi-calculator.html",
+      "destination": "/roi-calculator",
       "permanent": true
     },
     {
