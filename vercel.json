@@ -9,6 +9,10 @@
       "destination": "/security.html"
     },
     {
+      "source": "/savings-calculator",
+      "destination": "/savings-calculator.html"
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/privacy-policy.html"
     },
@@ -23,6 +27,14 @@
     {
       "source": "/acceptable-use-policy",
       "destination": "/acceptable-use-policy.html"
+    },
+    {
+      "source": "/modern-slavery-statement",
+      "destination": "/modern-slavery-statement.html"
+    },
+    {
+      "source": "/carbon-reduction-plan",
+      "destination": "/carbon-reduction-plan.html"
     },
     {
       "source": "/style-guide",
@@ -49,6 +61,11 @@
       "permanent": true
     },
     {
+      "source": "/savings-calculator.html",
+      "destination": "/savings-calculator",
+      "permanent": true
+    },
+    {
       "source": "/privacy-policy.html",
       "destination": "/privacy-policy",
       "permanent": true
@@ -66,6 +83,16 @@
     {
       "source": "/acceptable-use-policy.html",
       "destination": "/acceptable-use-policy",
+      "permanent": true
+    },
+    {
+      "source": "/modern-slavery-statement.html",
+      "destination": "/modern-slavery-statement",
+      "permanent": true
+    },
+    {
+      "source": "/carbon-reduction-plan.html",
+      "destination": "/carbon-reduction-plan",
       "permanent": true
     },
     {

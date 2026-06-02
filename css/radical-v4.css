@@ -79,11 +79,6 @@ body {
     background: linear-gradient(180deg, var(--gp-white) 0%, var(--gp-off-white) 100%);
 }
 
-/* Allow headline descenders (e.g. “g” in triage) to render without changing spacing */
-.section_hero {
-    overflow-y: visible !important;
-}
-
 /* Animated Gradient Mesh Background */
 .section_hero::before {
     content: '';
