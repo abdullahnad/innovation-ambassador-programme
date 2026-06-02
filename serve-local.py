@@ -7,7 +7,11 @@ PORT = 3000
 REWRITES = {
     "/our-partners": "/our-partners.html",
     "/security": "/security.html",
+    "/savings-calculator": "/savings-calculator.html",
     "/privacy-policy": "/privacy-policy.html",
+    "/governance": "/governance.html",
+    "/cookie-policy": "/cookie-policy.html",
+    "/acceptable-use-policy": "/acceptable-use-policy.html",
     "/modern-slavery-statement": "/modern-slavery-statement.html",
     "/carbon-reduction-plan": "/carbon-reduction-plan.html",
     "/style-guide": "/style-guide.html",
