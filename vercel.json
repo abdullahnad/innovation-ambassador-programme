@@ -13,6 +13,18 @@
       "destination": "/privacy-policy.html"
     },
     {
+      "source": "/governance",
+      "destination": "/governance.html"
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/cookie-policy.html"
+    },
+    {
+      "source": "/acceptable-use-policy",
+      "destination": "/acceptable-use-policy.html"
+    },
+    {
       "source": "/style-guide",
       "destination": "/style-guide.html"
     },
@@ -39,6 +51,21 @@
     {
       "source": "/privacy-policy.html",
       "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/governance.html",
+      "destination": "/governance",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy.html",
+      "destination": "/cookie-policy",
+      "permanent": true
+    },
+    {
+      "source": "/acceptable-use-policy.html",
+      "destination": "/acceptable-use-policy",
       "permanent": true
     },
     {
