@@ -2007,3 +2007,121 @@ body {
         mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent) !important;
     }
 }
+/* ==========================================================================
+   Impact nav dropdown (Blog / Case Studies)
+   ========================================================================== */
+.nav_dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav_dropdown_toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.nav_dropdown_caret {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.nav_dropdown:hover .nav_dropdown_caret,
+.nav_dropdown:focus-within .nav_dropdown_caret {
+    transform: rotate(180deg);
+}
+
+.nav_dropdown_list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    margin-top: 0.25rem;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    background: #ffffff;
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(14, 114, 183, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+}
+
+/* Invisible bridge so the menu doesn't close in the gap below the toggle */
+.nav_dropdown_list::before {
+    content: "";
+    position: absolute;
+    top: -0.5rem;
+    left: 0;
+    right: 0;
+    height: 0.5rem;
+}
+
+.nav_dropdown:hover .nav_dropdown_list,
+.nav_dropdown:focus-within .nav_dropdown_list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav_dropdown_link {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-radius: 9px;
+    color: #0b132b;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav_dropdown_link:hover {
+    background: rgba(14, 114, 183, 0.08);
+    color: #0e72b7;
+}
+
+/* In the collapsed mobile menu, show the items inline instead of as a popover.
+   Force left alignment so the group lines up with the other nav links, which
+   would otherwise be centered by the mobile menu's inherited text-align. */
+@media screen and (max-width: 991px) {
+    .nav_dropdown {
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+
+    .nav_dropdown_toggle {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .nav_dropdown_list {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        margin-top: 0;
+        padding: 0 0 0 1rem;
+        min-width: 0;
+        text-align: left;
+    }
+
+    .nav_dropdown_link {
+        text-align: left;
+    }
+
+    .nav_dropdown_caret {
+        display: none;
+    }
+}

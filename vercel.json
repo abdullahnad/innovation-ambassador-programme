@@ -21,6 +21,30 @@
       "destination": "/governance.html"
     },
     {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog-new-world",
+      "destination": "/blog-new-world.html"
+    },
+    {
+      "source": "/blog-open-all-day",
+      "destination": "/blog-open-all-day.html"
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/case-studies.html"
+    },
+    {
+      "source": "/case-study-swanscombe",
+      "destination": "/case-study-swanscombe.html"
+    },
+    {
+      "source": "/case-study-langton",
+      "destination": "/case-study-langton.html"
+    },
+    {
       "source": "/cookie-policy",
       "destination": "/cookie-policy.html"
     },
@@ -73,6 +97,36 @@
     {
       "source": "/governance.html",
       "destination": "/governance",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog-new-world.html",
+      "destination": "/blog-new-world",
+      "permanent": true
+    },
+    {
+      "source": "/blog-open-all-day.html",
+      "destination": "/blog-open-all-day",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies.html",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-swanscombe.html",
+      "destination": "/case-study-swanscombe",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-langton.html",
+      "destination": "/case-study-langton",
       "permanent": true
     },
     {
